@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings • Smart Attendance</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-mark">SA</div>
+            <div>
+                <strong>Smart</strong>
+                <span>Attendance</span>
+            </div>
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+       <nav>
+
+    <a href="/dashboard" class="nav">
+        <span class="nav-icon">⌂</span>
+        <span>Dashboard</span>
+    </a>
+
+    <a href="/students" class="nav">
+        <span class="nav-icon">♙</span>
+        <span>Students</span>
+    </a>
+
+    <a href="/attendance" class="nav">
+        <span class="nav-icon">✓</span>
+        <span>Attendance</span>
+    </a>
+
+    <a href="/reports" class="nav">
+        <span class="nav-icon">▥</span>
+        <span>Reports</span>
+    </a>
+
+    <a href="/settings" class="nav active">
+        <span class="nav-icon">⚙</span>
+        <span>Settings</span>
+    </a>
+
+</nav>
+
+        <div class="sidebar-bottom">
+            <div class="ai-status">
+                <i></i>
+                <div>
+                    <b>AI Engine</b>
+                    <span>Ready for recognition</span>
+                </div>
+            </div>
+
+            <div class="sidebar-version">Smart Attendance v2.0</div>
+
+            <button class="settings-logout" onclick="logout()">
+                ⇥ Logout
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+
+                <div>
+                    <div class="eyebrow">CLASSROOM MANAGEMENT</div>
+                    <h1>Settings</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="clock">
+                    <span class="clock-dot"></span>
+                    <span id="liveClock">--</span>
+                </div>
+
+                <button class="icon-btn" onclick="goReports()" title="Reports">▥</button>
+
+                <button class="settings-theme-btn" onclick="toggleTheme()" id="themeButton" title="Toggle Theme">
+                    🌙
+                </button>
+
+                <div class="profile">
+                    <div class="avatar">SA</div>
+                    <div>
+                        <b>Admin</b>
+                        <span>Administrator</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+        <section class="settings-page">
+
+            <div class="settings-heading">
+                <div>
+                    <div class="eyebrow">SYSTEM CONFIGURATION</div>
+                    <h2>Settings</h2>
+                    <p>Manage your Smart Attendance System configuration.</p>
+                </div>
+
+                <div class="settings-actions">
+                    <button class="btn" type="button" onclick="location.reload()">↻ Reset View</button>
+                    <button class="btn primary" type="button" onclick="saveSettings()">Save Settings</button>
+                </div>
+            </div>
+
+            <div id="settingsStatus" class="settings-status"></div>
+
+            <div class="settings-grid">
+
+                <!-- ADMIN PROFILE -->
+                <section class="panel settings-card">
+                    <div class="settings-card-header">
+                        <div class="settings-icon">◉</div>
+                        <div>
+                            <div class="panel-title">Admin Profile</div>
+                            <div class="panel-sub">Administrator information</div>
+                        </div>
+                    </div>
+
+                    <div class="settings-form-grid">
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input id="adminUsername" type="text" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Administrator Name</label>
+                            <input id="adminName" type="text" placeholder="Administrator">
+                        </div>
+
+                        <div class="form-group full">
+                            <label>Email Address</label>
+                            <input id="adminEmail" type="email" placeholder="admin@example.com">
+                        </div>
+                    </div>
+
+                    <div class="settings-card-actions">
+                        <button class="btn primary" type="button" onclick="saveProfile()">Save Profile</button>
+                    </div>
+                </section>
+
+                <!-- ATTENDANCE -->
+                <section class="panel settings-card">
+                    <div class="settings-card-header">
+                        <div class="settings-icon">✓</div>
+                        <div>
+                            <div class="panel-title">Attendance Settings</div>
+                            <div class="panel-sub">Control attendance behavior</div>
+                        </div>
+                    </div>
+
+                    <div class="settings-list">
+
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <b>Auto Mark Absent</b>
+                                <span>Automatically mark unrecognized students absent.</span>
+                            </div>
+                            <label class="switch">
+                                <input id="autoMarkAbsent" type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <b>Prevent Duplicate Attendance</b>
+                                <span>Prevent multiple attendance records in the same session.</span>
+                            </div>
+                            <label class="switch">
+                                <input id="duplicateAttendance" type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <b>Require Face Registration</b>
+                                <span>Students must have face images before attendance.</span>
+                            </div>
+                            <label class="switch">
+                                <input id="requireFaceRegistration" type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group settings-margin-top">
+                        <label>Attendance Session Duration</label>
+                        <select id="sessionDuration">
+                            <option value="1">1 Minutes</option>
+                            <option value="30">30 Minutes</option>
+                            <option value="45">45 Minutes</option>
+                            <option value="60">60 Minutes</option>
+                            <option value="90">90 Minutes</option>
+                            <option value="120">120 Minutes</option>
+                            <option value="180">180 Minutes</option>
+                        </select>
+                    </div>
+                </section>
+
+                <!-- FACE RECOGNITION -->
+                <section class="panel settings-card">
+                    <div class="settings-card-header">
+                        <div class="settings-icon">AI</div>
+                        <div>
+                            <div class="panel-title">Face Recognition</div>
+                            <div class="panel-sub">Recognition accuracy configuration</div>
+                        </div>
+                    </div>
+
+                    <div class="range-box">
+                        <div class="range-top">
+                            <label>Recognition Threshold</label>
+                            <strong id="thresholdValue">0.363</strong>
+                        </div>
+
+                        <input id="recognitionThreshold"
+                               type="range"
+                               min="0.20"
+                               max="0.60"
+                               step="0.001"
+                               value="0.363">
+
+                        <div class="range-labels">
+                            <span>Strict</span>
+                            <span>Balanced</span>
+                            <span>Flexible</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group settings-margin-top">
+                        <label>Minimum Face Images</label>
+                        <input id="minimumFaceImages" type="number" min="5" max="100" value="20">
+                    </div>
+                </section>
+
+                <!-- CAMERA -->
+                <section class="panel settings-card">
+                    <div class="settings-card-header">
+                        <div class="settings-icon">◉</div>
+                        <div>
+                            <div class="panel-title">Camera Settings</div>
+                            <div class="panel-sub">Webcam input configuration</div>
+                        </div>
+                    </div>
+
+                    <div class="settings-form-grid">
+                        <div class="form-group">
+                            <label>Camera Index</label>
+                            <select id="cameraIndex">
+                                <option value="0">Camera 0</option>
+                                <option value="1">Camera 1</option>
+                                <option value="2">Camera 2</option>
+                                <option value="3">Camera 3</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>FPS</label>
+                            <select id="cameraFps">
+                                <option value="15">15 FPS</option>
+                                <option value="24">24 FPS</option>
+                                <option value="30">30 FPS</option>
+                                <option value="60">60 FPS</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Camera Width</label>
+                            <select id="cameraWidth">
+                                <option value="640">640 px</option>
+                                <option value="1280">1280 px</option>
+                                <option value="1920">1920 px</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Camera Height</label>
+                            <select id="cameraHeight">
+                                <option value="480">480 px</option>
+                                <option value="720">720 px</option>
+                                <option value="1080">1080 px</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- STUDENT -->
+                <section class="panel settings-card">
+                    <div class="settings-card-header">
+                        <div class="settings-icon">♙</div>
+                        <div>
+                            <div class="panel-title">Student Management</div>
+                            <div class="panel-sub">Student registration options</div>
+                        </div>
+                    </div>
+
+                    <div class="settings-list">
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <b>Allow Student Delete</b>
+                                <span>Allow administrators to remove registered students.</span>
+                            </div>
+                            <label class="switch">
+                                <input id="allowStudentDelete" type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group settings-margin-top">
+                        <label>Student Minimum Face Images</label>
+                        <input id="studentMinimumImages" type="number" min="5" max="100" value="20">
+                    </div>
+                </section>
+
+                <!-- REPORTS -->
+                <section class="panel settings-card">
+                    <div class="settings-card-header">
+                        <div class="settings-icon">▥</div>
+                        <div>
+                            <div class="panel-title">Reports</div>
+                            <div class="panel-sub">Report generation preferences</div>
+                        </div>
+                    </div>
+
+                    <div class="settings-form-grid">
+                        <div class="form-group">
+                            <label>Report Format</label>
+                            <select id="reportFormat">
+                                <option value="csv">CSV</option>
+                                <option value="pdf">PDF</option>
+                                <option value="excel">Excel</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-list">
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <b>Include Absent Students</b>
+                                <span>Include absent students in generated reports.</span>
+                            </div>
+                            <label class="switch">
+                                <input id="includeAbsent" type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <b>Include Attendance Time</b>
+                                <span>Show recorded attendance time in reports.</span>
+                            </div>
+                            <label class="switch">
+                                <input id="includeTime" type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- INSTITUTION -->
+                <section class="panel settings-card">
+                    <div class="settings-card-header">
+                        <div class="settings-icon">⌂</div>
+                        <div>
+                            <div class="panel-title">Institution</div>
+                            <div class="panel-sub">College and department details</div>
+                        </div>
+                    </div>
+
+                    <div class="settings-form-grid">
+                        <div class="form-group full">
+                            <label>College Name</label>
+                            <input id="collegeName" type="text" placeholder="College Name">
+                        </div>
+
+                        <div class="form-group full">
+                            <label>Department Name</label>
+                            <input id="departmentName" type="text" placeholder="Department Name">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PERIODS -->
+                <section class="panel settings-card full-width-card">
+                    <div class="settings-card-header">
+                        <div class="settings-icon">◷</div>
+                        <div>
+                            <div class="panel-title">Class Periods</div>
+                            <div class="panel-sub">Configure your 8 classroom periods</div>
+                        </div>
+                    </div>
+
+                    <div id="periodsContainer" class="periods-container">
+                        {% if app_periods %}
+                            {% for period in app_periods %}
+                            <div class="period-row">
+                                <div class="period-number">{{ period.period }}</div>
+                                <div class="form-group">
+                                    <label>Name</label>
+                                    <input id="period{{ period.period }}Name"
+                                           type="text"
+                                           value="{{ period.name or ('Period ' ~ period.period) }}">
+                                </div>
+                                <div class="form-group">
+                                    <label>Start</label>
+                                    <input id="period{{ period.period }}Start"
+                                           type="time"
+                                           value="{{ period.start or period.start_time or '' }}">
+                                </div>
+                                <div class="form-group">
+                                    <label>End</label>
+                                    <input id="period{{ period.period }}End"
+                                           type="time"
+                                           value="{{ period.end or period.end_time or '' }}">
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            {% for i in range(1, 9) %}
+                            <div class="period-row">
+                                <div class="period-number">{{ i }}</div>
+                                <div class="form-group">
+                                    <label>Name</label>
+                                    <input id="period{{ i }}Name" type="text" value="Period {{ i }}">
+                                </div>
+                                <div class="form-group">
+                                    <label>Start</label>
+                                    <input id="period{{ i }}Start" type="time">
+                                </div>
+                                <div class="form-group">
+                                    <label>End</label>
+                                    <input id="period{{ i }}End" type="time">
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                </section>
+
+                <!-- SECURITY -->
+                <section class="panel settings-card">
+                    <div class="settings-card-header">
+                        <div class="settings-icon">◆</div>
+                        <div>
+                            <div class="panel-title">Security</div>
+                            <div class="panel-sub">Change administrator password</div>
+                        </div>
+                    </div>
+
+                    <div class="settings-form-grid">
+                        <div class="form-group full">
+                            <label>Current Password</label>
+                            <input id="currentPassword" type="password">
+                        </div>
+
+                        <div class="form-group">
+                            <label>New Password</label>
+                            <input id="newPassword" type="password">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Confirm Password</label>
+                            <input id="confirmPassword" type="password">
+                        </div>
+                    </div>
+
+                    <div class="settings-card-actions">
+                        <button class="btn primary" type="button" onclick="changePassword()">Change Password</button>
+                    </div>
+                </section>
+
+            </div>
+
+            <div class="bottom-actions">
+                <button class="btn" type="button" onclick="location.reload()">Reset</button>
+                <button class="btn primary" type="button" onclick="saveSettings()">Save All Settings</button>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<div id="saveToast" class="save-toast">
+    <span class="toast-icon">✓</span>
+    <div>
+        <strong id="saveToastTitle">Saved</strong>
+        <small id="saveToastMessage">All settings saved successfully</small>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Attendance • Smart Attendance</title>
+
+
+    <!-- Google Font -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- Main CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/reports.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+<div class="app-shell">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar"
+    >
+
+
+        <!-- BRAND -->
+
+        <div class="brand">
+
+            <div class="brand-mark">
+                SA
+            </div>
+
+            <div>
+
+                <strong>
+                    Smart
+                </strong>
+
+                <span>
+                    Attendance
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- MENU TITLE -->
+
+        <div class="sidebar-label">
+            MAIN MENU
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav>
+
+
+            <!-- DASHBOARD -->
+
+            <button
+                class="nav"
+                type="button"
+                onclick="goToDashboard()"
+            >
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </button>
+
+
+            <!-- STUDENTS -->
+
+            <button
+                class="nav"
+                type="button"
+                onclick="goToStudents()"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                <span>
+                    Students
+                </span>
+
+            </button>
+
+
+            <!-- ATTENDANCE -->
+
+            <button
+                class="nav active"
+                type="button"
+                onclick="goToAttendance()"
+            >
+
+                <span class="nav-icon">
+                    ✓
+                </span>
+
+                <span>
+                    Attendance
+                </span>
+
+            </button>
+
+
+            <!-- REPORTS -->
+
+            <button
+                class="nav"
+                type="button"
+                onclick="goToReports()"
+            >
+
+                <span class="nav-icon">
+                    ▥
+                </span>
+
+                <span>
+                    Reports
+                </span>
+
+            </button>
+
+
+            <!-- SETTINGS -->
+
+            <button
+                class="nav"
+                type="button"
+                onclick="goToSettings()"
+            >
+
+                <span class="nav-icon">
+                    ⚙
+                </span>
+
+                <span>
+                    Settings
+                </span>
+
+            </button>
+
+
+        </nav>
+
+
+        <!-- SIDEBAR BOTTOM -->
+
+        <div class="sidebar-bottom">
+
+
+            <div class="ai-status">
+
+                <i></i>
+
+                <div>
+
+                    <b>
+                        SATHISH K
+                    </b>
+
+                    <span>
+                        SA PROJECT
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="sidebar-version">
+
+                Smart Attendance v2.0
+
+            </div>
+
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="topbar">
+
+
+            <div class="topbar-left">
+
+
+                <button
+                    class="mobile-menu"
+                    type="button"
+                    onclick="toggleSidebar()"
+                    aria-label="Open menu"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <div class="eyebrow">
+                        CLASSROOM MANAGEMENT
+                    </div>
+
+                    <h1 id="pageTitle">
+                        Attendance
+                    </h1>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="topbar-right">
+
+
+                <!-- CLOCK -->
+
+                <div class="clock">
+
+                    <span class="clock-dot"></span>
+
+                    <span id="liveClock">
+                        --
+                    </span>
+
+                </div>
+
+
+                <!-- REPORT BUTTON -->
+
+                <button
+                    class="icon-btn"
+                    type="button"
+                    onclick="goToReports()"
+                    title="Reports"
+                >
+                    ▥
+                </button>
+
+
+                <!-- PROFILE -->
+
+                <div class="profile">
+
+                    <div class="avatar">
+                        SA
+                    </div>
+
+                    <div>
+
+                        <b>
+                            Admin
+                        </b>
+
+                        <span>
+                            Administrator
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- =================================================
+             ATTENDANCE PAGE
+        ================================================== -->
+
+        <section
+            id="attendanceSection"
+            class="section active"
+        >
+
+
+            <div class="page-heading">
+
+
+                <div>
+
+                    <div class="eyebrow">
+                        RECORDS
+                    </div>
+
+                    <h2>
+                        Attendance
+                    </h2>
+
+                    <p>
+                        Review hourly classroom attendance records.
+                    </p>
+
+                </div>
+
+
+
+                <div class="filters">
+
+
+                    <input
+                        type="date"
+                        id="attendanceDate"
+                    >
+
+
+                    <select id="attendanceHour">
+
+                        <option value="">
+                            All Hours
+                        </option>
+
+                    </select>
+
+
+                    <button
+                        class="btn primary"
+                        type="button"
+                        onclick="loadAttendance()"
+                    >
+                        ↻ Refresh
+                    </button>
+                    <button
+    class="btn danger"
+    type="button"
+    onclick="clearAttendanceData()"
+>
+    🗑 Clear Attendance
+</button>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ATTENDANCE KPI -->
+
+            <div class="kpi-grid four">
+
+
+                <div class="kpi blue">
+
+                    <span>
+                        Total
+                    </span>
+
+                    <strong id="attTotal">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="kpi green">
+
+                    <span>
+                        Present
+                    </span>
+
+                    <strong id="attPresent">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="kpi red">
+
+                    <span>
+                        Absent
+                    </span>
+
+                    <strong id="attAbsent">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="kpi purple">
+
+                    <span>
+                        Rate
+                    </span>
+
+                    <strong id="attRate">
+                        0%
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ATTENDANCE TABLE -->
+
+            <div class="panel">
+
+
+                <div class="panel-head">
+
+
+                    <div>
+
+                        <div class="panel-title">
+                            Attendance Records
+                        </div>
+
+                        <div class="panel-sub">
+                            Filtered by selected date and hour
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="tablewrap">
+
+
+                    <table>
+
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    ID
+                                </th>
+
+                                <th>
+                                    Student
+                                </th>
+
+                                <th>
+                                    Department
+                                </th>
+
+                                <th>
+                                    Year
+                                </th>
+
+                                <th>
+                                    Section
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>
+                                    Time
+                                </th>
+
+                                <th>
+                                    Hour
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="attendanceTableBody">
+                        </tbody>
+
+
+                    </table>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================== -->
+
+<script
+    src="{{ url_for('static', filename='js/dashboard.js') }}"
+></script>
+
+
+<script>
+
+    /* =========================================================
+       SEPARATE PAGE NAVIGATION
+    ========================================================= */
+
+    function goToDashboard() {
+        window.location.href = "/dashboard";
+    }
+
+
+    function goToStudents() {
+        window.location.href = "/students";
+    }
+
+
+    function goToAttendance() {
+        window.location.href = "/attendance";
+    }
+
+
+    function goToReports() {
+        window.location.href = "/reports";
+    }
+
+
+    function goToSettings() {
+        window.location.href = "/settings";
+    }
+
+
+    /* =========================================================
+       PAGE LOAD
+    ========================================================= */
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        /*
+         * Set today's date if attendance date is empty
+         */
+        const dateInput = document.getElementById("attendanceDate");
+
+        if (dateInput && !dateInput.value) {
+
+            const today = new Date();
+
+            const year = today.getFullYear();
+
+            const month = String(
+                today.getMonth() + 1
+            ).padStart(2, "0");
+
+            const day = String(
+                today.getDate()
+            ).padStart(2, "0");
+
+            dateInput.value =
+                `${year}-${month}-${day}`;
+        }
+
+
+        /*
+         * Load attendance records
+         */
+        if (typeof loadAttendance === "function") {
+
+            loadAttendance();
+
+        }
+
+    });
+
+
+</script>
+
+
+</body>
+
+</html>

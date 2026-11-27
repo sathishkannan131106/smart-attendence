@@ -1,0 +1,1416 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Dashboard • Smart Attendance</title>
+
+    <!-- Google Font -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Dashboard CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/dashboard.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="app-shell">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar"
+    >
+
+        <!-- BRAND -->
+
+        <div class="brand">
+
+            <div class="brand-mark">
+                SA
+            </div>
+
+            <div>
+
+                <strong>
+                    Smart
+                </strong>
+
+                <span>
+                    Attendance
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- MENU TITLE -->
+
+        <div class="sidebar-label">
+            MAIN MENU
+        </div>
+
+
+        <!-- =================================================
+             NAVIGATION
+        ================================================== -->
+
+        <nav>
+
+            <!-- DASHBOARD -->
+
+            <button
+                class="nav active"
+                type="button"
+                onclick="goToDashboard()"
+            >
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </button>
+
+
+            <!-- STUDENTS -->
+
+            <button
+                class="nav"
+                type="button"
+                onclick="goToStudents()"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                <span>
+                    Students
+                </span>
+
+            </button>
+
+
+            <!-- ATTENDANCE -->
+
+            <button
+                class="nav"
+                type="button"
+                onclick="goToAttendance()"
+            >
+
+                <span class="nav-icon">
+                    ✓
+                </span>
+
+                <span>
+                    Attendance
+                </span>
+
+            </button>
+
+
+            <!-- REPORTS -->
+
+            <button
+                class="nav"
+                type="button"
+                onclick="goToReports()"
+            >
+
+                <span class="nav-icon">
+                    ▥
+                </span>
+
+                <span>
+                    Reports
+                </span>
+
+            </button>
+
+
+            <!-- SETTINGS -->
+
+            <button
+                class="nav"
+                type="button"
+                onclick="goToSettings()"
+            >
+
+                <span class="nav-icon">
+                    ⚙
+                </span>
+
+                <span>
+                    Settings
+                </span>
+
+            </button>
+
+        </nav>
+
+
+        <!-- =================================================
+             SIDEBAR BOTTOM
+        ================================================== -->
+
+        <div class="sidebar-bottom">
+
+            <div class="ai-status">
+
+                <i></i>
+
+
+                <div>
+
+                    <b>
+                        SATHISH K
+                    </b>
+
+                    <span>
+                        SA PROJECT
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="sidebar-version">
+                Smart Attendance v2.0
+            </div>
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="topbar">
+
+
+            <div class="topbar-left">
+
+                <button
+                    class="mobile-menu"
+                    type="button"
+                    onclick="toggleSidebar()"
+                    aria-label="Open menu"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <div class="eyebrow">
+                        CLASSROOM MANAGEMENT
+                    </div>
+
+                    <h1 id="pageTitle">
+                        Dashboard
+                    </h1>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="topbar-right">
+
+
+                <!-- CLOCK -->
+
+                <div class="clock">
+
+                    <span class="clock-dot"></span>
+
+                    <span id="liveClock">
+                        --
+                    </span>
+
+                </div>
+
+
+                <!-- REPORT BUTTON -->
+
+                <button
+                    class="icon-btn"
+                    type="button"
+                    onclick="goToReports()"
+                    title="Reports"
+                >
+                    ▥
+                </button>
+
+
+                <!-- PROFILE -->
+
+                <div class="profile">
+
+                    <div class="avatar">
+                        SA
+                    </div>
+
+                    <div>
+
+                        <b id="dashboardUsername">
+                            Admin
+                        </b>
+
+                        <span>
+                            Administrator
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             DASHBOARD SECTION
+        ================================================== -->
+
+        <section
+            id="dashboardSection"
+            class="section active"
+        >
+
+
+            <!-- WELCOME -->
+
+            <div class="welcome-row">
+
+                <div>
+
+                    <h2>
+                        Good day, Admin 👋
+                    </h2>
+
+                    <p>
+                        Monitor your classroom attendance in real time.
+                    </p>
+
+                </div>
+
+<div class="dashboard-status-control">
+
+    <!-- SYSTEM STATUS -->
+
+    <div
+        class="live-pill"
+        id="dashboardLivePill"
+    >
+
+        <i></i>
+
+        System Online
+
+    </div>
+
+
+    <!-- PERIOD SELECTOR -->
+
+    <div class="period-selector-wrap">
+
+        <span class="period-label">
+            Period
+        </span>
+
+        <div class="period-select-box">
+
+            <span class="period-icon">
+                ◷
+            </span>
+
+            <select
+                id="dashboardPeriodSelect"
+                class="period-select"
+                aria-label="Select attendance period"
+            >
+
+                <option value="1">
+                    Period 1
+                </option>
+
+                <option value="2">
+                    Period 2
+                </option>
+
+                <option value="3">
+                    Period 3
+                </option>
+
+                <option value="4">
+                    Period 4
+                </option>
+
+                <option value="5">
+                    Period 5
+                </option>
+
+                <option value="6">
+                    Period 6
+                </option>
+
+                <option value="7">
+                    Period 7
+                </option>
+
+                <option value="8">
+                    Period 8
+                </option>
+
+            </select>
+
+            <span class="period-arrow">
+                ▾
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 KPI CARDS
+            ================================================== -->
+
+            <div class="kpi-grid">
+
+
+                <!-- TOTAL STUDENTS -->
+
+                <div class="kpi blue">
+
+                    <div class="kpi-top">
+
+                        <span>
+                            Total Students
+                        </span>
+
+                        <div class="kpi-icon">
+                            ♙
+                        </div>
+
+                    </div>
+
+                    <strong id="totalStudents">
+                        0
+                    </strong>
+
+                    <small>
+                        Registered in system
+                    </small>
+
+                </div>
+
+
+
+                <!-- PRESENT -->
+
+                <div class="kpi green">
+
+                    <div class="kpi-top">
+
+                        <span>
+                            Present Now
+                        </span>
+
+                        <div class="kpi-icon">
+                            ✓
+                        </div>
+
+                    </div>
+
+                    <strong id="presentStudents">
+                        0
+                    </strong>
+
+                    <small>
+                        Recognized this session
+                    </small>
+
+                </div>
+
+
+
+                <!-- ABSENT -->
+
+                <div class="kpi red">
+
+                    <div class="kpi-top">
+
+                        <span>
+                            Absent
+                        </span>
+
+                        <div class="kpi-icon">
+                            !
+                        </div>
+
+                    </div>
+
+                    <strong id="absentStudents">
+                        0
+                    </strong>
+
+                    <small>
+                        Not detected this hour
+                    </small>
+
+                </div>
+
+
+
+                <!-- SESSION -->
+
+                <div class="kpi purple">
+
+                    <div class="kpi-top">
+
+                        <span>
+                            Session Time
+                        </span>
+
+                        <div class="kpi-icon">
+                            ◷
+                        </div>
+
+                    </div>
+
+                    <strong id="sessionTime">
+                        00:00
+                    </strong>
+
+                    <small id="sessionStatus">
+                        Session stopped
+                    </small>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 DASHBOARD GRID
+            ================================================== -->
+
+            <div class="dashboard-grid">
+
+
+                <!-- =================================================
+                     LIVE CAMERA
+                ================================================== -->
+
+                <div class="panel camera-panel">
+
+
+                    <div class="panel-head">
+
+
+                        <div>
+
+                            <div class="panel-title">
+                                Live Recognition
+                            </div>
+
+                            <div class="panel-sub">
+                                AI camera feed & face detection
+                            </div>
+
+                        </div>
+
+
+                        <div class="camera-actions">
+
+
+                            <span
+                                class="status-chip"
+                                id="cameraStatus"
+                            >
+
+                                <i></i>
+
+                                Offline
+
+                            </span>
+
+
+                            <button
+                                class="btn success"
+                                type="button"
+                                onclick="startAttendance()"
+                            >
+                                ▶ Start
+                            </button>
+
+
+                            <button
+                                class="btn danger"
+                                type="button"
+                                onclick="stopAttendance()"
+                            >
+                                ■ Stop
+                            </button>
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- CAMERA -->
+
+                    <div class="camera-box">
+
+
+                        <img
+                            id="camera"
+                            src=""
+                            alt="Live classroom camera"
+                            style="display:none;"
+                        >
+
+
+                        <div
+                            id="cameraPlaceholder"
+                            class="camera-placeholder"
+                        >
+
+                            <div class="camera-placeholder-icon">
+                                ◉
+                            </div>
+
+                            <b>
+                                Camera is currently offline
+                            </b>
+
+                            <span>
+                                Start attendance to begin AI recognition
+                            </span>
+
+                        </div>
+
+
+                        <div class="camera-overlay">
+
+                            <span id="recognitionStatus">
+                                Recognition: Idle
+                            </span>
+
+                            <span>
+                                YU-NET + SFACE
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =================================================
+                     TODAY OVERVIEW
+                ================================================== -->
+
+                <div class="panel attendance-panel">
+
+
+                    <div class="panel-head">
+
+
+                        <div>
+
+                            <div class="panel-title">
+                                Today's Overview
+                            </div>
+
+                            <div class="panel-sub">
+                                Current session statistics
+                            </div>
+
+                        </div>
+
+
+                        <button
+                            class="more-btn"
+                            type="button"
+                            onclick="goToAttendance()"
+                        >
+                            View all →
+                        </button>
+
+
+                    </div>
+
+
+
+                    <div class="ring-wrap">
+
+
+                        <div
+                            class="attendance-ring"
+                            id="attendanceRing"
+                        >
+
+                            <div>
+
+                                <strong id="attendancePercent">
+                                    0%
+                                </strong>
+
+                                <span>
+                                    Attendance
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div class="legend">
+
+
+                        <div>
+
+                            <span class="legend-dot present"></span>
+
+                            <span>
+                                Present
+                            </span>
+
+                            <b id="overviewPresent">
+                                0
+                            </b>
+
+                        </div>
+
+
+                        <div>
+
+                            <span class="legend-dot absent"></span>
+
+                            <span>
+                                Absent
+                            </span>
+
+                            <b id="overviewAbsent">
+                                0
+                            </b>
+
+                        </div>
+
+
+                        <div>
+
+                            <span class="legend-dot total"></span>
+
+                            <span>
+                                Total
+                            </span>
+
+                            <b id="overviewTotal">
+                                0
+                            </b>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div class="quick-action">
+
+
+                        <div>
+
+                            <b>
+                                Ready to take attendance?
+                            </b>
+
+                            <span>
+                                Start the live recognition session.
+                            </span>
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            onclick="startAttendance()"
+                        >
+                            Start now
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 BOTTOM GRID
+            ================================================== -->
+
+            <div class="bottom-grid">
+
+
+                <!-- =================================================
+                     HEALTH
+                ================================================== -->
+
+                <div class="panel insight-panel">
+
+
+                    <div class="panel-head">
+
+                        <div>
+
+                            <div class="panel-title">
+                                Attendance Health
+                            </div>
+
+                            <div class="panel-sub">
+                                Live classroom status
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="health-list">
+
+
+                        <!-- RECOGNITION -->
+
+                        <div>
+
+                            <span class="health-icon green-bg">
+                                ✓
+                            </span>
+
+                            <div>
+
+                                <b>
+                                    Recognition Engine
+                                </b>
+
+                                <small>
+                                    Face recognition models loaded
+                                </small>
+
+                            </div>
+
+                            <em class="good">
+                                Ready
+                            </em>
+
+                        </div>
+
+
+
+                        <!-- CAMERA -->
+
+                        <div>
+
+                            <span class="health-icon blue-bg">
+                                ●
+                            </span>
+
+                            <div>
+
+                                <b>
+                                    Camera Service
+                                </b>
+
+                                <small id="cameraServiceText">
+                                    Waiting for session
+                                </small>
+
+                            </div>
+
+                            <em
+                                id="cameraServiceState"
+                                class="muted"
+                            >
+                                Idle
+                            </em>
+
+                        </div>
+
+
+
+                        <!-- DATABASE -->
+
+                        <div>
+
+                            <span class="health-icon purple-bg">
+                                ▣
+                            </span>
+
+                            <div>
+
+                                <b>
+                                    Attendance Database
+                                </b>
+
+                                <small>
+                                    Student & hourly records
+                                </small>
+
+                            </div>
+
+                            <em class="good">
+                                Connected
+                            </em>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =================================================
+                     QUICK ACTIONS
+                ================================================== -->
+
+                <div class="panel quick-panel">
+
+
+                    <div class="panel-head">
+
+
+                        <div>
+
+                            <div class="panel-title">
+                                Quick Actions
+                            </div>
+
+                            <div class="panel-sub">
+                                Common tasks
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div class="quick-grid">
+
+
+                        <!-- ADD STUDENT -->
+
+                        <button
+                            type="button"
+                            onclick="goToAddStudent()"
+                        >
+
+                            <span>
+                                ＋
+                            </span>
+
+                            <b>
+                                Add Student
+                            </b>
+
+                            <small>
+                                Register new face
+                            </small>
+
+                        </button>
+
+
+
+                        <!-- ATTENDANCE -->
+
+                        <button
+                            type="button"
+                            onclick="goToAttendance()"
+                        >
+
+                            <span>
+                                ✓
+                            </span>
+
+                            <b>
+                                Attendance
+                            </b>
+
+                            <small>
+                                View records
+                            </small>
+
+                        </button>
+
+
+
+                        <!-- REPORTS -->
+
+                        <button
+                            type="button"
+                            onclick="goToReports()"
+                        >
+
+                            <span>
+                                ▥
+                            </span>
+
+                            <b>
+                                Reports
+                            </b>
+
+                            <small>
+                                Generate report
+                            </small>
+
+                        </button>
+
+
+
+                        <!-- STUDENTS -->
+
+                        <button
+                            type="button"
+                            onclick="goToStudents()"
+                        >
+
+                            <span>
+                                ♙
+                            </span>
+
+                            <b>
+                                Students
+                            </b>
+
+                            <small>
+                                Manage students
+                            </small>
+
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     ADD STUDENT MODAL
+========================================================== -->
+
+<div
+    class="modal"
+    id="studentModal"
+    aria-hidden="true"
+>
+
+
+    <div class="modal-box">
+
+
+        <!-- MODAL HEADER -->
+
+        <div class="modal-head">
+
+
+            <div>
+
+                <div class="eyebrow">
+                    NEW REGISTRATION
+                </div>
+
+                <h2>
+                    Add Student
+                </h2>
+
+                <p>
+                    Capture face samples from multiple angles.
+                </p>
+
+            </div>
+
+
+            <button
+                class="close-btn"
+                type="button"
+                onclick="closeAddStudent()"
+                aria-label="Close"
+            >
+                ×
+            </button>
+
+
+        </div>
+
+
+
+        <!-- STUDENT DETAILS -->
+
+        <div class="form-grid">
+
+
+            <label>
+
+                Student ID
+
+                <input
+                    id="studentId"
+                    type="text"
+                    placeholder="e.g. ST001"
+                    autocomplete="off"
+                >
+
+            </label>
+
+
+
+            <label>
+
+                Student Name
+
+                <input
+                    id="studentName"
+                    type="text"
+                    placeholder="Full name"
+                    autocomplete="off"
+                >
+
+            </label>
+
+
+
+            <label>
+
+                Department
+
+                <input
+                    id="studentDepartment"
+                    type="text"
+                    placeholder="B.Sc CS AI&DS"
+                    autocomplete="off"
+                >
+
+            </label>
+
+
+
+            <label>
+
+                Year
+
+                <input
+                    id="studentYear"
+                    type="text"
+                    placeholder="II Year"
+                    autocomplete="off"
+                >
+
+            </label>
+
+
+
+            <label>
+
+                Section
+
+                <input
+                    id="studentSection"
+                    type="text"
+                    placeholder="A"
+                    autocomplete="off"
+                >
+
+            </label>
+
+
+        </div>
+
+
+
+        <!-- FACE CAPTURE -->
+
+        <div class="capture">
+
+
+            <div class="capture-guide">
+
+
+                <div>
+
+                    <b id="captureInstruction">
+                        Camera not started
+                    </b>
+
+                    <span>
+                        Follow the on-screen direction and keep your face inside the frame.
+                    </span>
+
+                </div>
+
+
+                <strong id="captureProgress">
+                    0 / 30
+                </strong>
+
+
+            </div>
+
+
+
+            <div class="capture-video-wrap">
+
+
+                <video
+                    id="captureVideo"
+                    autoplay
+                    muted
+                    playsinline
+                ></video>
+
+
+                <canvas
+                    id="captureCanvas"
+                    hidden
+                ></canvas>
+
+
+                <div class="face-frame"></div>
+
+
+            </div>
+
+
+
+            <div class="progress">
+
+                <i id="captureProgressBar"></i>
+
+            </div>
+
+
+
+            <div class="angle-hints">
+
+                <span>
+                    ① Straight · 6
+                </span>
+
+                <span>
+                    ② Left · 6
+                </span>
+
+                <span>
+                    ③ Right · 6
+                </span>
+
+                <span>
+                    ④ Up · 4
+                </span>
+
+                <span>
+                    ⑤ Down · 4
+                </span>
+
+                <span>
+                    ⑥ Natural · 4
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- MODAL BUTTONS -->
+
+        <div class="modal-actions">
+
+
+            <button
+                class="btn primary"
+                id="captureBtn"
+                type="button"
+                onclick="startFaceCapture()"
+            >
+                📷 Start Face Capture
+            </button>
+
+
+            <button
+                class="btn success"
+                id="saveStudentBtn"
+                type="button"
+                onclick="saveStudent()"
+                disabled
+            >
+                Save Student
+            </button>
+
+
+            <button
+                class="btn"
+                type="button"
+                onclick="closeAddStudent()"
+            >
+                Cancel
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     NAVIGATION FUNCTIONS
+========================================================== -->
+
+<script>
+
+function goToDashboard() {
+    window.location.href = "/dashboard";
+}
+
+function goToStudents() {
+    window.location.href = "/students";
+}
+
+function goToAddStudent() {
+    window.location.href = "/add-student";
+}
+
+function goToAttendance() {
+    window.location.href = "/attendance";
+}
+
+function goToReports() {
+    window.location.href = "/reports";
+}
+
+function goToSettings() {
+    window.location.href = "/settings";
+}
+
+</script>
+
+
+
+<!-- =========================================================
+     DASHBOARD JAVASCRIPT
+========================================================== -->
+
+<script
+    src="{{ url_for('static', filename='js/dashboard.js') }}"
+></script>
+
+
+</body>
+
+</html>
+```

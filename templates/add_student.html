@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Student | Smart Attendance</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/students.css') }}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo-area">
+
+            <div class="logo-icon">
+                SA
+            </div>
+
+            <div>
+                <h2>Smart Attendance</h2>
+                <span>AI Face Recognition</span>
+            </div>
+
+        </div>
+
+
+        <nav class="sidebar-menu">
+
+            <a href="#" class="menu-item">
+                <span>📊</span>
+                Dashboard
+            </a>
+
+            <a href="#" class="menu-item active">
+                <span>👨‍🎓</span>
+                Students
+            </a>
+
+            <a href="#" class="menu-item">
+                <span>📅</span>
+                Attendance
+            </a>
+
+            <a href="#" class="menu-item">
+                <span>📈</span>
+                Reports
+            </a>
+
+            <a href="#" class="menu-item">
+                <span>⚙️</span>
+                Settings
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-profile">
+
+                <div class="admin-avatar">
+                    A
+                </div>
+
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Admin Panel</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="top-header">
+
+            <div>
+
+                <h1>Add New Student</h1>
+
+                <p>
+                    Register a new student into the
+                    Smart Attendance system
+                </p>
+
+            </div>
+
+            <div class="header-right">
+
+                <span class="system-status">
+                    <i></i>
+                    System Online
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <!-- BREADCRUMB -->
+
+        <div class="breadcrumb">
+
+            <span>Students</span>
+
+            <b>/</b>
+
+            <strong>Add Student</strong>
+
+        </div>
+
+
+        <!-- ================= FORM CARD ================= -->
+
+        <section class="student-card">
+
+
+            <!-- CARD HEADER -->
+
+            <div class="card-header">
+
+                <div class="card-title">
+
+                    <div class="title-icon">
+                        👨‍🎓
+                    </div>
+
+                    <div>
+
+                        <h2>Student Information</h2>
+
+                        <p>
+                            Enter the student's basic information
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FORM -->
+
+            <form id="studentForm">
+
+
+                <!-- PERSONAL INFORMATION -->
+
+                <div class="section-title">
+
+                    <span>01</span>
+
+                    <div>
+                        <h3>Personal Information</h3>
+                        <p>Basic student details</p>
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <!-- STUDENT ID -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Student ID
+                            <span>*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="studentId"
+                            placeholder="Example: 101"
+                            required>
+
+                        <small>
+                            Unique identification number
+                        </small>
+
+                    </div>
+
+
+                    <!-- NAME -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Student Name
+                            <span>*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="studentName"
+                            placeholder="Enter full name"
+                            required>
+
+                    </div>
+
+
+                    <!-- DEPARTMENT -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Department
+                            <span>*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="studentDepartment"
+                            placeholder="Example: BSc CS AI&DS"
+                            required>
+
+                    </div>
+
+
+                    <!-- YEAR -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Year
+                            <span>*</span>
+                        </label>
+
+                        <select id="studentYear" required>
+
+                            <option value="">
+                                Select Year
+                            </option>
+
+                            <option value="I">
+                                I Year
+                            </option>
+
+                            <option value="II">
+                                II Year
+                            </option>
+
+                            <option value="III">
+                                III Year
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="studentEmail"
+                            placeholder="student@example.com">
+
+                    </div>
+
+
+                    <!-- PHONE -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="studentPhone"
+                            placeholder="Enter phone number"
+                            maxlength="10">
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= FACE REGISTRATION ================= -->
+
+                <div class="section-title face-section-title">
+
+                    <span>02</span>
+
+                    <div>
+                        <h3>Face Registration</h3>
+
+                        <p>
+                            Register student's face for AI recognition
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="face-registration">
+
+
+                    <!-- CAMERA -->
+
+                    <div class="camera-box">
+
+                        <div
+                            class="camera-placeholder"
+                            id="cameraPlaceholder">
+
+                            <div class="camera-big-icon">
+                                📷
+                            </div>
+
+                            <h3>
+                                Camera Not Started
+                            </h3>
+
+                            <p>
+                                Camera will open when you
+                                start face registration.
+                            </p>
+
+                            <button
+                                type="button"
+                                class="camera-btn"
+                                id="startCameraBtn">
+
+                                📷 Start Camera
+
+                            </button>
+
+                        </div>
+
+
+                        <video
+                            id="camera"
+                            autoplay
+                            playsinline>
+                        </video>
+
+
+                        <canvas
+                            id="canvas">
+                        </canvas>
+
+
+                        <div
+                            class="camera-overlay"
+                            id="cameraOverlay">
+
+                            <div class="face-guide"></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- REGISTRATION INFO -->
+
+                    <div class="registration-info">
+
+                        <div class="info-header">
+
+                            <div class="info-icon">
+                                🤖
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    AI Face Registration
+                                </h3>
+
+                                <p>
+                                    Capture 30 images
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- PROGRESS -->
+
+                        <div class="progress-area">
+
+                            <div class="progress-text">
+
+                                <span>
+                                    Images Captured
+                                </span>
+
+                                <strong>
+                                    <span id="imageCount">0</span>/30
+                                </strong>
+
+                            </div>
+
+
+                            <div class="progress-bar">
+
+                                <div
+                                    id="progressBar">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- INSTRUCTIONS -->
+
+                        <div class="instructions">
+
+                            <h4>
+                                📌 Instructions
+                            </h4>
+
+                            <ul>
+
+                                <li>
+                                    Keep your face inside the frame
+                                </li>
+
+                                <li>
+                                    Look directly at the camera
+                                </li>
+
+                                <li>
+                                    Make sure lighting is clear
+                                </li>
+
+                                <li>
+                                    Remove mask and dark glasses
+                                </li>
+
+                                <li>
+                                    Slightly change your face angle
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            class="capture-btn"
+                            id="captureBtn"
+                            disabled>
+
+                            📸 Capture Face
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- STATUS -->
+
+                <div
+                    class="registration-status"
+                    id="registrationStatus">
+
+                    <div class="status-icon">
+                        ✓
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Face Registration Ready
+                        </strong>
+
+                        <p>
+                            Start the camera to begin
+                            face registration.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================= ACTIONS ================= -->
+
+                <div class="form-actions">
+
+                    <button
+                        type="button"
+                        class="cancel-btn"
+                        onclick="goBack()">
+
+                        Cancel
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="reset-btn"
+                        onclick="resetForm()">
+
+                        ↻ Reset
+
+                    </button>
+
+
+                    <button
+                        type="submit"
+                        class="register-btn">
+
+                        ✓ Register Student
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            Smart Attendance System © 2026
+
+            <span>
+                AI Powered Face Recognition
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='js/students.js') }}"></script>
+
+</body>
+</html>

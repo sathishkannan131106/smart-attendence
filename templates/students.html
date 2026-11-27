@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Students • Smart Attendance</title>
+
+
+    <!-- Google Font -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- Students CSS -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/students.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="app-shell">
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar"
+    >
+
+
+        <!-- BRAND -->
+
+        <div class="brand">
+
+            <div class="brand-mark">
+                SA
+            </div>
+
+            <div>
+
+                <strong>
+                    Smart
+                </strong>
+
+                <span>
+                    Attendance
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- MENU TITLE -->
+
+        <div class="sidebar-label">
+            MAIN MENU
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav>
+
+
+            <!-- DASHBOARD -->
+
+            <button
+                class="nav"
+                type="button"
+                onclick="goToDashboard()"
+            >
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </button>
+
+
+            <!-- STUDENTS -->
+
+            <button
+                class="nav active"
+                type="button"
+                onclick="goToStudents()"
+            >
+
+                <span class="nav-icon">
+                    ♙
+                </span>
+
+                <span>
+                    Students
+                </span>
+
+            </button>
+
+
+            <!-- ATTENDANCE -->
+
+            <button
+                class="nav"
+                type="button"
+                onclick="goToAttendance()"
+            >
+
+                <span class="nav-icon">
+                    ✓
+                </span>
+
+                <span>
+                    Attendance
+                </span>
+
+            </button>
+
+
+            <!-- REPORTS -->
+
+            <button
+                class="nav"
+                type="button"
+                onclick="goToReports()"
+            >
+
+                <span class="nav-icon">
+                    ▥
+                </span>
+
+                <span>
+                    Reports
+                </span>
+
+            </button>
+
+
+            <!-- SETTINGS -->
+
+            <button
+                class="nav"
+                type="button"
+                onclick="goToSettings()"
+            >
+
+                <span class="nav-icon">
+                    ⚙
+                </span>
+
+                <span>
+                    Settings
+                </span>
+
+            </button>
+
+
+        </nav>
+
+
+        <!-- SIDEBAR BOTTOM -->
+
+        <div class="sidebar-bottom">
+
+
+            <div class="ai-status">
+
+                <i></i>
+
+                <div>
+
+                    <b>
+                        SATHISH K
+                    </b>
+
+                    <span>
+                        SA PROJECT
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="sidebar-version">
+
+                Smart Attendance v2.0
+
+            </div>
+
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="topbar">
+
+
+            <div class="topbar-left">
+
+
+                <button
+                    class="mobile-menu"
+                    type="button"
+                    onclick="toggleSidebar()"
+                    aria-label="Open menu"
+                >
+                    ☰
+                </button>
+
+
+                <div>
+
+                    <div class="eyebrow">
+                        CLASSROOM MANAGEMENT
+                    </div>
+
+                    <h1 id="pageTitle">
+                        Students
+                    </h1>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="topbar-right">
+
+
+                <!-- CLOCK -->
+
+                <div class="clock">
+
+                    <span class="clock-dot"></span>
+
+                    <span id="liveClock">
+                        --
+                    </span>
+
+                </div>
+
+
+                <!-- REPORT BUTTON -->
+
+                <button
+                    class="icon-btn"
+                    type="button"
+                    onclick="goToReports()"
+                    title="Reports"
+                >
+                    ▥
+                </button>
+
+
+                <!-- PROFILE -->
+
+                <div class="profile">
+
+                    <div class="avatar">
+                        SA
+                    </div>
+
+                    <div>
+
+                        <b>
+                            Admin
+                        </b>
+
+                        <span>
+                            Administrator
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- =================================================
+             STUDENTS PAGE
+        ================================================== -->
+
+        <section
+            id="studentsSection"
+            class="section active"
+        >
+
+
+            <!-- PAGE HEADING -->
+
+            <div class="page-heading">
+
+
+                <div>
+
+                    <div class="eyebrow">
+                        MANAGEMENT
+                    </div>
+
+                    <h2>
+                        Students
+                    </h2>
+
+                    <p>
+                        Manage registered students and multi-angle face profiles.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="btn primary big"
+                    type="button"
+                    onclick="openAddStudent()"
+                >
+                    ＋ Add Student
+                </button>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 STUDENT KPI
+            ================================================== -->
+
+            <div class="kpi-grid three">
+
+
+                <!-- TOTAL STUDENTS -->
+
+                <div class="kpi blue">
+
+                    <div class="kpi-top">
+
+                        <span>
+                            Total Students
+                        </span>
+
+                        <div class="kpi-icon">
+                            ♙
+                        </div>
+
+                    </div>
+
+                    <strong id="studentTotal">
+                        0
+                    </strong>
+
+                    <small>
+                        Registered profiles
+                    </small>
+
+                </div>
+
+
+
+                <!-- FACE REGISTERED -->
+
+                <div class="kpi green">
+
+                    <div class="kpi-top">
+
+                        <span>
+                            Face Registered
+                        </span>
+
+                        <div class="kpi-icon">
+                            ✓
+                        </div>
+
+                    </div>
+
+                    <strong id="faceRegistered">
+                        0
+                    </strong>
+
+                    <small>
+                        Ready for recognition
+                    </small>
+
+                </div>
+
+
+
+                <!-- DEPARTMENTS -->
+
+                <div class="kpi purple">
+
+                    <div class="kpi-top">
+
+                        <span>
+                            Departments
+                        </span>
+
+                        <div class="kpi-icon">
+                            ▦
+                        </div>
+
+                    </div>
+
+                    <strong id="departmentCount">
+                        0
+                    </strong>
+
+                    <small>
+                        Unique departments
+                    </small>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 STUDENT TABLE
+            ================================================== -->
+
+            <div class="panel">
+
+
+                <div class="toolbar">
+
+
+                    <!-- SEARCH -->
+
+                    <div class="search-wrap">
+
+                        <span>
+                            ⌕
+                        </span>
+
+                        <input
+                            id="studentSearch"
+                            type="search"
+                            oninput="searchStudents()"
+                            placeholder="Search by ID, name, department..."
+                        >
+
+                    </div>
+
+
+                    <!-- RESULT COUNT -->
+
+                    <span
+                        class="result-count"
+                        id="studentResultCount"
+                    >
+                        0 students
+                    </span>
+
+
+                </div>
+
+
+
+                <!-- TABLE -->
+
+                <div class="tablewrap">
+
+
+                    <table>
+
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    ID
+                                </th>
+
+                                <th>
+                                    Student
+                                </th>
+
+                                <th>
+                                    Department
+                                </th>
+
+                                <th>
+                                    Year
+                                </th>
+
+                                <th>
+                                    Section
+                                </th>
+
+                                <th>
+                                    Face Profile
+                                </th>
+
+                                <th>
+                                    Action
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="studentTableBody">
+                        </tbody>
+
+
+                    </table>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     ADD STUDENT MODAL
+========================================================== -->
+
+<div
+    class="modal"
+    id="studentModal"
+    aria-hidden="true"
+>
+
+
+    <div class="modal-box">
+
+
+        <!-- MODAL HEADER -->
+
+        <div class="modal-head">
+
+
+            <div>
+
+                <div class="eyebrow">
+                    NEW REGISTRATION
+                </div>
+
+                <h2>
+                    Add Student
+                </h2>
+
+                <p>
+                    Capture 30 face samples from multiple angles.
+                </p>
+
+            </div>
+
+
+            <button
+                class="close-btn"
+                type="button"
+                onclick="closeAddStudent()"
+                aria-label="Close"
+            >
+                ×
+            </button>
+
+
+        </div>
+
+
+
+        <!-- STUDENT DETAILS -->
+
+        <div class="form-grid">
+
+
+            <!-- STUDENT ID -->
+
+            <label>
+
+                Student ID
+
+                <input
+                    id="studentId"
+                    type="text"
+                    placeholder="e.g. ST001"
+                    autocomplete="off"
+                >
+
+            </label>
+
+
+
+            <!-- STUDENT NAME -->
+
+            <label>
+
+                Student Name
+
+                <input
+                    id="studentName"
+                    type="text"
+                    placeholder="Full name"
+                    autocomplete="off"
+                >
+
+            </label>
+
+
+
+            <!-- DEPARTMENT -->
+
+            <label>
+
+                Department
+
+                <input
+                    id="studentDepartment"
+                    type="text"
+                    placeholder="B.Sc CS AI&DS"
+                    autocomplete="off"
+                >
+
+            </label>
+
+
+
+            <!-- YEAR -->
+
+            <label>
+
+                Year
+
+                <input
+                    id="studentYear"
+                    type="text"
+                    placeholder="II Year"
+                    autocomplete="off"
+                >
+
+            </label>
+
+
+
+            <!-- SECTION -->
+
+            <label>
+
+                Section
+
+                <input
+                    id="studentSection"
+                    type="text"
+                    placeholder="A"
+                    autocomplete="off"
+                >
+
+            </label>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             FACE CAPTURE
+        ================================================== -->
+
+        <div class="capture">
+
+
+            <div class="capture-guide">
+
+
+                <div>
+
+                    <b id="captureInstruction">
+                        Camera not started
+                    </b>
+
+                    <span>
+                        Follow the on-screen direction and keep your face inside the frame.
+                    </span>
+
+                </div>
+
+
+                <strong id="captureProgress">
+                    0 / 30
+                </strong>
+
+
+            </div>
+
+
+
+            <!-- CAMERA -->
+
+            <div class="capture-video-wrap">
+
+
+                <video
+                    id="captureVideo"
+                    autoplay
+                    muted
+                    playsinline
+                >
+                </video>
+
+
+                <canvas
+                    id="captureCanvas"
+                    hidden
+                >
+                </canvas>
+
+
+                <div class="face-frame"></div>
+
+
+            </div>
+
+
+
+            <!-- PROGRESS -->
+
+            <div class="progress">
+
+                <i id="captureProgressBar"></i>
+
+            </div>
+
+
+
+            <!-- ANGLE HINTS -->
+
+            <div class="angle-hints">
+
+
+                <span>
+                    ① Straight · 6
+                </span>
+
+                <span>
+                    ② Left · 6
+                </span>
+
+                <span>
+                    ③ Right · 6
+                </span>
+
+                <span>
+                    ④ Up · 4
+                </span>
+
+                <span>
+                    ⑤ Down · 4
+                </span>
+
+                <span>
+                    ⑥ Natural · 4
+                </span>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             MODAL BUTTONS
+        ================================================== -->
+
+        <div class="modal-actions">
+
+
+            <!-- START CAPTURE -->
+
+            <button
+                class="btn primary"
+                id="captureBtn"
+                type="button"
+                onclick="startFaceCapture()"
+            >
+                📷 Start Face Capture
+            </button>
+
+
+            <!-- SAVE STUDENT -->
+
+            <button
+                class="btn success"
+                id="saveStudentBtn"
+                type="button"
+                onclick="saveStudent()"
+                disabled
+            >
+                Save Student
+            </button>
+
+
+            <!-- CANCEL -->
+
+            <button
+                class="btn"
+                type="button"
+                onclick="closeAddStudent()"
+            >
+                Cancel
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     MAIN JAVASCRIPT
+========================================================== -->
+
+<script
+    src="{{ url_for('static', filename='js/dashboard.js') }}"
+></script>
+
+
+
+<!-- =========================================================
+     SEPARATE PAGE NAVIGATION
+========================================================== -->
+
+<script>
+
+    function goToDashboard() {
+        window.location.href = "/dashboard";
+    }
+
+
+    function goToStudents() {
+        window.location.href = "/students";
+    }
+
+
+    function goToAttendance() {
+        window.location.href = "/attendance";
+    }
+
+
+    function goToReports() {
+        window.location.href = "/reports";
+    }
+
+
+    function goToSettings() {
+        window.location.href = "/settings";
+    }
+
+
+    /* =====================================================
+       PAGE LOAD
+    ====================================================== */
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        /*
+         * Load student records.
+         * Your existing dashboard.js function will be used
+         * if it exists.
+         */
+
+        if (typeof loadStudents === "function") {
+
+            loadStudents();
+
+        }
+        else if (typeof showStudents === "function") {
+
+            showStudents();
+
+        }
+
+    });
+
+</script>
+
+
+</body>
+
+</html>
